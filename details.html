@@ -3,18 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title> </title>
+  <title>&nbsp;</title>
   <style>
-    * {
-      box-sizing: border-box;
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      font-family: "Times New Roman", Times, serif;
+      color: #111;
     }
 
     body {
-      margin: 0;
       padding: 24px;
-      font-family: "Times New Roman", Times, serif;
       background: #eef2f7;
-      color: #111;
     }
 
     .page-wrap {
@@ -41,23 +42,10 @@
       font-family: Arial, sans-serif;
     }
 
-    .back-btn {
-      background: #1a73e8;
-      color: #fff;
-    }
-
-    .back-btn:hover {
-      background: #155ec0;
-    }
-
-    .print-btn {
-      background: #188038;
-      color: #fff;
-    }
-
-    .print-btn:hover {
-      background: #146c2e;
-    }
+    .back-btn { background: #1a73e8; color: #fff; }
+    .back-btn:hover { background: #155ec0; }
+    .print-btn { background: #188038; color: #fff; }
+    .print-btn:hover { background: #146c2e; }
 
     .status-text {
       font-family: Arial, sans-serif;
@@ -69,17 +57,11 @@
       background: #fff;
       border: 1px solid #cfcfcf;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-      padding: 28px 34px 34px;
+      padding: 24px 30px 28px;
     }
 
-    .header-image{
-      width: 100%;
-      text-align: center;
-    }
-    .footer-image {
-      width: 25%;
-      text-align: right;
-    }
+    .header-image { width: 100%; text-align: center; margin-bottom: 8px; }
+    .footer-image { width: 25%; margin-top: 18px; margin-left: auto; }
 
     .header-image img,
     .footer-image img {
@@ -89,140 +71,100 @@
       object-fit: contain;
     }
 
-    .header-image {
-      margin-bottom: 10px;
-    }
-
-    .footer-image {
-      margin-top: 24px;
-    }
-
     .doc-title {
       text-align: center;
       font-weight: bold;
-      font-size: 26px;
-      margin: 18px 0 14px;
+      font-size: 24px;
+      margin: 12px 0 12px;
       letter-spacing: 0.2px;
     }
 
     .description {
-      font-size: 16px;
-      line-height: 1.5;
+      font-size: 15px;
+      line-height: 1.4;
       text-align: justify;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
 
     .info-line {
-      font-size: 16px;
-      margin: 12px 0 14px;
-      line-height: 1.8;
+      font-size: 15px;
+      margin: 8px 0 10px;
+      line-height: 1.55;
     }
 
     .inline-field {
       display: inline-block;
-      min-width: 180px;
+      min-width: 170px;
       border-bottom: 1px solid #000;
-      padding: 0 4px 2px;
+      padding: 0 4px 1px;
       vertical-align: baseline;
       font-weight: normal;
     }
 
-    .inline-field.short {
-      min-width: 100px;
-    }
-
-    .inline-field.medium {
-      min-width: 140px;
-    }
-
-    .inline-field.long {
-      min-width: 420px;
-    }
+    .inline-field.short { min-width: 90px; }
+    .inline-field.medium { min-width: 130px; }
+    .inline-field.long { min-width: 420px; }
 
     .section-label {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: bold;
-      margin-top: 10px;
-      margin-bottom: 6px;
+      margin-top: 8px;
+      margin-bottom: 4px;
     }
 
     .rating-scale {
-      font-size: 16px;
-      line-height: 1.55;
-      margin-bottom: 12px;
+      font-size: 15px;
+      line-height: 1.35;
+      margin-bottom: 8px;
     }
 
     .table-wrap {
       width: 100%;
       overflow-x: auto;
-      margin-top: 10px;
+      margin-top: 8px;
     }
 
     table {
       width: 100%;
-      min-width: 980px;
+      min-width: 0;
       border-collapse: collapse;
       table-layout: fixed;
     }
 
-    th,
-    td {
+    th, td {
       border: 1px solid #000;
-      padding: 8px 6px;
+      padding: 6px 5px;
       text-align: center;
       vertical-align: middle;
-      font-size: 15px;
+      font-size: 14px;
       word-wrap: break-word;
+      overflow-wrap: anywhere;
     }
 
     th.criteria-col,
     td.criteria-col {
       text-align: left;
-      width: 34%;
+      width: 38%;
       font-weight: bold;
     }
 
-    thead th {
-      font-weight: bold;
-      background: #fff;
-    }
+    thead th { font-weight: bold; background: #fff; }
+    .member-head { font-size: 13px; font-weight: bold; }
+    .stars-text { font-size: 17px; letter-spacing: 1px; color: #c69200; display: inline-block; margin-bottom: 1px; }
+    .score-text, .zero { font-size: 13px; color: #222; }
 
-    .member-head {
-      font-size: 14px;
-      font-weight: bold;
-    }
-
-    .stars-text {
-      font-size: 18px;
-      letter-spacing: 1px;
-      color: #c69200;
-      display: inline-block;
-      margin-bottom: 2px;
-    }
-
-    .score-text {
-      font-size: 14px;
-      color: #222;
-    }
-
-    .zero {
-      font-size: 14px;
-      color: #666;
-    }
-
-    .note-line,
-    .comment-line {
-      font-size: 16px;
-      margin-top: 14px;
-      line-height: 1.5;
+    .note-line, .comment-line {
+      font-size: 15px;
+      margin-top: 10px;
+      line-height: 1.35;
     }
 
     .comment-box {
-      margin-top: 8px;
-      min-height: 70px;
+      margin-top: 6px;
+      min-height: 50px;
       border: 1px solid #000;
-      padding: 10px 12px;
-      font-size: 15px;
+      padding: 8px 10px;
+      font-size: 14px;
       white-space: pre-wrap;
     }
 
@@ -235,54 +177,29 @@
     }
 
     @media (max-width: 900px) {
-      body {
-        padding: 12px;
-      }
+      body { padding: 12px; }
+      .document { padding: 16px; }
+      .doc-title { font-size: 22px; }
+      .description, .info-line, .section-label, .rating-scale, .note-line, .comment-line { font-size: 14px; }
+      th, td { font-size: 13px; }
+    }
 
-      .document {
-        padding: 16px;
-      }
-
-      .doc-title {
-        font-size: 22px;
-      }
-
-      .description,
-      .info-line,
-      .section-label,
-      .rating-scale,
-      .note-line,
-      .comment-line {
-        font-size: 14px;
-      }
-
-      th,
-      td {
-        font-size: 13px;
-      }
+    /* PRINT FIX: full-size one page, not tiny */
+    @page {
+      size: A4 landscape;
+      margin: 5mm;
     }
 
     @media print {
-      /* IMPORTANT: This is optimized to force the whole form into ONE A4 page. */
-      @page {
-        size: A4 landscape;
-        margin: 0;
-      }
-
-      html,
-      body {
-        width: 297mm;
-        height: 210mm;
+      html, body {
+        width: 287mm;
+        height: 200mm;
         margin: 0 !important;
         padding: 0 !important;
-        overflow: hidden !important;
         background: #fff !important;
-      }
-
-      body {
+        overflow: visible !important;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
-        color-adjust: exact;
       }
 
       .top-actions,
@@ -293,46 +210,35 @@
       }
 
       .page-wrap {
-        width: 297mm !important;
-        height: 210mm !important;
-        max-width: none !important;
+        width: 287mm !important;
+        max-width: 287mm !important;
         margin: 0 !important;
-        padding: 3mm 4mm !important;
-        overflow: hidden !important;
-      }
-
-      .message-box {
         padding: 0 !important;
-        border: 0 !important;
-        background: transparent !important;
       }
 
       .document {
-        width: 289mm !important;
-        max-width: none !important;
-        height: 204mm !important;
-        max-height: 204mm !important;
-        overflow: hidden !important;
-        box-shadow: none !important;
+        width: 287mm !important;
+        max-width: 287mm !important;
+        min-height: 0 !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 3mm 5mm 2mm !important;
         border: none !important;
-        padding: 2.8mm 4mm 2mm !important;
-        background: #fff !important;
-        transform-origin: top left !important;
+        box-shadow: none !important;
+        transform: none !important;
+        zoom: 1 !important;
+        page-break-after: avoid !important;
+        page-break-before: avoid !important;
+        page-break-inside: avoid !important;
       }
 
       .header-image {
-        height: 25mm !important;
-        max-height: 25mm !important;
-        overflow: hidden !important;
         margin: 0 0 1.5mm !important;
-        text-align: center !important;
       }
 
       .header-image img {
-        height: 25mm !important;
-        width: auto !important;
-        max-width: 100% !important;
-        margin: 0 auto !important;
+        width: 100% !important;
+        height: 23mm !important;
         object-fit: contain !important;
       }
 
@@ -341,127 +247,106 @@
       }
 
       .doc-title {
-        font-size: 15.5px !important;
+        font-size: 12.5pt !important;
         line-height: 1.05 !important;
         margin: 1.5mm 0 2mm !important;
-        letter-spacing: 0 !important;
       }
 
       .description {
-        font-size: 9.3px !important;
+        font-size: 7.8pt !important;
         line-height: 1.18 !important;
-        margin: 0 0 1.8mm !important;
+        margin: 0 0 1.5mm !important;
       }
 
       .info-line {
-        font-size: 9.4px !important;
-        line-height: 1.25 !important;
-        margin: 1.3mm 0 !important;
+        font-size: 8pt !important;
+        line-height: 1.2 !important;
+        margin: 1.2mm 0 !important;
       }
 
       .inline-field {
-        min-width: 20mm !important;
-        padding: 0 1mm .3mm !important;
-        line-height: 1.1 !important;
+        min-width: 22mm !important;
+        padding: 0 1mm 0.3mm !important;
       }
 
-      .inline-field.short {
-        min-width: 18mm !important;
-      }
-
-      .inline-field.medium {
-        min-width: 30mm !important;
-      }
-
+      .inline-field.short { min-width: 14mm !important; }
+      .inline-field.medium { min-width: 25mm !important; }
       .inline-field.long {
         min-width: 0 !important;
-        width: 188mm !important;
-        max-width: 188mm !important;
+        width: 178mm !important;
       }
 
       .section-label {
-        font-size: 9.5px !important;
-        margin: 1.5mm 0 .8mm !important;
+        font-size: 8.3pt !important;
+        margin: 1.5mm 0 0.8mm !important;
       }
 
       .rating-scale {
-        font-size: 8.8px !important;
-        line-height: 1.22 !important;
+        font-size: 7.8pt !important;
+        line-height: 1.15 !important;
         margin: 0 0 1.5mm !important;
       }
 
       .table-wrap {
         width: 100% !important;
         overflow: visible !important;
-        margin-top: 1.2mm !important;
+        margin-top: 1.5mm !important;
       }
 
       table {
         width: 100% !important;
         min-width: 0 !important;
-        border-collapse: collapse !important;
         table-layout: fixed !important;
+        border-collapse: collapse !important;
       }
 
-      th,
-      td {
-        border: 1px solid #000 !important;
+      th, td {
         padding: 1.2mm 1mm !important;
-        font-size: 8.2px !important;
-        line-height: 1.05 !important;
-        vertical-align: middle !important;
-        word-break: break-word !important;
+        font-size: 6.8pt !important;
+        line-height: 1.02 !important;
+        border: 0.8px solid #000 !important;
+        page-break-inside: avoid !important;
       }
 
       th.criteria-col,
       td.criteria-col {
-        width: 43% !important;
-        font-size: 8px !important;
-        line-height: 1.05 !important;
+        width: 36% !important;
       }
 
       .member-head {
-        font-size: 7.5px !important;
-        line-height: 1.05 !important;
+        font-size: 6.6pt !important;
+        line-height: 1.02 !important;
       }
 
       .stars-text {
-        font-size: 9.5px !important;
+        font-size: 8pt !important;
         line-height: 1 !important;
-        letter-spacing: 0 !important;
-        margin: 0 !important;
+        letter-spacing: 0.4px !important;
+        margin-bottom: 0 !important;
       }
 
       .score-text,
       .zero {
-        font-size: 7.5px !important;
+        font-size: 6.8pt !important;
         line-height: 1 !important;
-        margin: 0 !important;
       }
 
       .note-line,
       .comment-line {
-        font-size: 8.5px !important;
-        line-height: 1.15 !important;
-        margin-top: 1.5mm !important;
+        font-size: 7.5pt !important;
+        line-height: 1.1 !important;
+        margin-top: 1.3mm !important;
       }
 
       .comment-box {
-        min-height: 10mm !important;
-        max-height: 12mm !important;
-        overflow: hidden !important;
-        padding: 1.2mm 1.8mm !important;
-        font-size: 8.3px !important;
-        line-height: 1.15 !important;
+        min-height: 9mm !important;
+        padding: 1.5mm !important;
+        font-size: 7.5pt !important;
+        line-height: 1.1 !important;
         margin-top: 1mm !important;
       }
-
-      /* Extra safety: if the rendered form is still too tall, JS adds this class before printing. */
-      .document.force-print-scale {
-        transform: scale(var(--print-scale, 1)) !important;
-      }
     }
-  </style>
+</style>
 </head>
 <body>
   <div class="page-wrap">
@@ -676,30 +561,6 @@
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#039;");
     }
-
-
-    function fitPrintToOnePage() {
-      const doc = document.querySelector(".document");
-      if (!doc) return;
-
-      doc.classList.remove("force-print-scale");
-      doc.style.setProperty("--print-scale", "1");
-
-      // A4 landscape printable area used by the CSS above: 289mm x 204mm.
-      const mmToPx = 96 / 25.4;
-      const maxW = 289 * mmToPx;
-      const maxH = 204 * mmToPx;
-
-      const rect = doc.getBoundingClientRect();
-      const realW = Math.max(rect.width, doc.scrollWidth);
-      const realH = Math.max(rect.height, doc.scrollHeight);
-      const scale = Math.min(1, maxW / realW, maxH / realH) * 0.985;
-
-      doc.style.setProperty("--print-scale", String(scale));
-      doc.classList.add("force-print-scale");
-    }
-
-    window.addEventListener("beforeprint", fitPrintToOnePage);
 
     loadDetails();
   </script>

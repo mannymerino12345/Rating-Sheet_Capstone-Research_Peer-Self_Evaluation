@@ -3,11 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Evaluation Form</title>
+  <title></title>
   <style>
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -17,10 +15,7 @@
       color: #111;
     }
 
-    .page-wrap {
-      max-width: 1100px;
-      margin: 0 auto;
-    }
+    .page-wrap { max-width: 1100px; margin: 0 auto; }
 
     .top-actions {
       display: flex;
@@ -31,8 +26,7 @@
       flex-wrap: wrap;
     }
 
-    .back-btn,
-    .print-btn {
+    .back-btn, .print-btn {
       border: none;
       border-radius: 8px;
       padding: 10px 16px;
@@ -41,428 +35,178 @@
       font-family: Arial, sans-serif;
     }
 
-    .back-btn {
-      background: #1a73e8;
-      color: #fff;
-    }
-
-    .back-btn:hover {
-      background: #155ec0;
-    }
-
-    .print-btn {
-      background: #188038;
-      color: #fff;
-    }
-
-    .print-btn:hover {
-      background: #146c2e;
-    }
-
-    .status-text {
-      font-family: Arial, sans-serif;
-      font-size: 14px;
-      color: #444;
-    }
+    .back-btn { background: #1a73e8; color: #fff; }
+    .print-btn { background: #188038; color: #fff; }
+    .status-text { font-family: Arial, sans-serif; font-size: 14px; color: #444; }
 
     .document {
       background: #fff;
       border: 1px solid #cfcfcf;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 10px 30px rgba(0,0,0,.08);
       padding: 28px 34px 34px;
     }
 
-    .header-image{
-      width: 100%;
-      text-align: center;
-    }
-    .footer-image {
-      width: 25%;
-      text-align: right;
-    }
+    .header-image { width: 100%; text-align: center; margin-bottom: 10px; }
+    .footer-image { width: 25%; text-align: right; margin-top: 24px; }
+    .header-image img, .footer-image img { width: 100%; max-width: 100%; display: block; object-fit: contain; }
 
-    .header-image img,
-    .footer-image img {
-      width: 100%;
-      max-width: 100%;
-      display: block;
-      object-fit: contain;
-    }
-
-    .header-image {
-      margin-bottom: 10px;
-    }
-
-    .footer-image {
-      margin-top: 24px;
-    }
-
-    .doc-title {
-      text-align: center;
-      font-weight: bold;
-      font-size: 26px;
-      margin: 18px 0 14px;
-      letter-spacing: 0.2px;
-    }
-
-    .description {
-      font-size: 16px;
-      line-height: 1.5;
-      text-align: justify;
-      margin-bottom: 14px;
-    }
-
-    .info-line {
-      font-size: 16px;
-      margin: 12px 0 14px;
-      line-height: 1.8;
-    }
-
-    .inline-field {
-      display: inline-block;
-      min-width: 180px;
-      border-bottom: 1px solid #000;
-      padding: 0 4px 2px;
-      vertical-align: baseline;
-      font-weight: normal;
-    }
-
-    .inline-field.short {
-      min-width: 100px;
-    }
-
-    .inline-field.medium {
-      min-width: 140px;
-    }
-
-    .inline-field.long {
-      min-width: 420px;
-    }
-
-    .section-label {
-      font-size: 16px;
-      font-weight: bold;
-      margin-top: 10px;
-      margin-bottom: 6px;
-    }
-
-    .rating-scale {
-      font-size: 16px;
-      line-height: 1.55;
-      margin-bottom: 12px;
-    }
-
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      margin-top: 10px;
-    }
-
-    table {
-      width: 100%;
-      min-width: 980px;
-      border-collapse: collapse;
-      table-layout: fixed;
-    }
-
-    th,
-    td {
-      border: 1px solid #000;
-      padding: 8px 6px;
-      text-align: center;
-      vertical-align: middle;
-      font-size: 15px;
-      word-wrap: break-word;
-    }
-
-    th.criteria-col,
-    td.criteria-col {
-      text-align: left;
-      width: 34%;
-      font-weight: bold;
-    }
-
-    thead th {
-      font-weight: bold;
-      background: #fff;
-    }
-
-    .member-head {
-      font-size: 14px;
-      font-weight: bold;
-    }
-
-    .stars-text {
-      font-size: 18px;
-      letter-spacing: 1px;
-      color: #c69200;
-      display: inline-block;
-      margin-bottom: 2px;
-    }
-
-    .score-text {
-      font-size: 14px;
-      color: #222;
-    }
-
-    .zero {
-      font-size: 14px;
-      color: #666;
-    }
-
-    .note-line,
-    .comment-line {
-      font-size: 16px;
-      margin-top: 14px;
-      line-height: 1.5;
-    }
-
-    .comment-box {
-      margin-top: 8px;
-      min-height: 70px;
-      border: 1px solid #000;
-      padding: 10px 12px;
-      font-size: 15px;
-      white-space: pre-wrap;
-    }
-
-    .message-box {
-      background: #eef4ff;
-      border: 1px solid #cfd6dd;
-      border-radius: 8px;
-      padding: 16px;
-      font-family: Arial, sans-serif;
-    }
+    .doc-title { text-align: center; font-weight: bold; font-size: 26px; margin: 18px 0 14px; letter-spacing: .2px; }
+    .description { font-size: 16px; line-height: 1.5; text-align: justify; margin-bottom: 14px; }
+    .info-line { font-size: 16px; margin: 12px 0 14px; line-height: 1.8; }
+    .inline-field { display: inline-block; min-width: 180px; border-bottom: 1px solid #000; padding: 0 4px 2px; vertical-align: baseline; font-weight: normal; }
+    .inline-field.short { min-width: 100px; }
+    .inline-field.medium { min-width: 140px; }
+    .inline-field.long { min-width: 420px; }
+    .section-label { font-size: 16px; font-weight: bold; margin-top: 10px; margin-bottom: 6px; }
+    .rating-scale { font-size: 16px; line-height: 1.55; margin-bottom: 12px; }
+    .table-wrap { width: 100%; overflow-x: auto; margin-top: 10px; }
+    table { width: 100%; min-width: 980px; border-collapse: collapse; table-layout: fixed; }
+    th, td { border: 1px solid #000; padding: 8px 6px; text-align: center; vertical-align: middle; font-size: 15px; word-wrap: break-word; }
+    th.criteria-col, td.criteria-col { text-align: left; width: 34%; font-weight: bold; }
+    thead th { font-weight: bold; background: #fff; }
+    .member-head { font-size: 14px; font-weight: bold; }
+    .stars-text { font-size: 18px; letter-spacing: 1px; color: #c69200; display: inline-block; margin-bottom: 2px; }
+    .score-text, .zero { font-size: 14px; color: #222; }
+    .note-line, .comment-line { font-size: 16px; margin-top: 14px; line-height: 1.5; }
+    .comment-box { margin-top: 8px; min-height: 70px; border: 1px solid #000; padding: 10px 12px; font-size: 15px; white-space: pre-wrap; }
+    .message-box { background: #eef4ff; border: 1px solid #cfd6dd; border-radius: 8px; padding: 16px; font-family: Arial, sans-serif; }
 
     @media (max-width: 900px) {
-      body {
-        padding: 12px;
-      }
-
-      .document {
-        padding: 16px;
-      }
-
-      .doc-title {
-        font-size: 22px;
-      }
-
-      .description,
-      .info-line,
-      .section-label,
-      .rating-scale,
-      .note-line,
-      .comment-line {
-        font-size: 14px;
-      }
-
-      th,
-      td {
-        font-size: 13px;
-      }
+      body { padding: 12px; }
+      .document { padding: 16px; }
+      .doc-title { font-size: 22px; }
+      .description, .info-line, .section-label, .rating-scale, .note-line, .comment-line { font-size: 14px; }
+      th, td { font-size: 13px; }
     }
 
+    /* PRINT FIX: designed to fit the whole form in ONE A4 LANDSCAPE page */
     @media print {
-      body {
-        background: #fff;
-        padding: 0;
-      }
+      @page { size: A4 landscape; margin: 5mm; }
 
-      .top-actions {
-        display: none;
-      }
-
-      .page-wrap {
-        max-width: 100%;
-        margin: 0;
-      }
-
-      .document {
-        box-shadow: none;
-        border: none;
-        padding: 0;
-      }
-
-      @page {
-        size: A4 portrait;
-        margin: 12mm;
-      }
-    }
-
-
-    /* CLEAN ONE-PAGE PRINT FIX */
-    @media print {
-      @page {
-        size: A4 landscape;
-        margin: 0;
-      }
-
-      html,
-      body {
-        width: 297mm;
-        height: 210mm;
+      html, body {
+        width: 287mm;
+        height: 200mm;
         margin: 0 !important;
         padding: 0 !important;
         background: #fff !important;
         overflow: hidden !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
       }
 
-      body * {
-        visibility: hidden !important;
-      }
+      .top-actions, .status-text { display: none !important; }
+      .page-wrap { width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important; }
 
-      .document,
-      .document * {
-        visibility: visible !important;
-      }
-
-      .page-wrap,
-      #detailsOutput,
-      .document {
-        position: absolute !important;
-        left: 0 !important;
-        top: 0 !important;
-        width: 297mm !important;
-        max-width: 297mm !important;
-        height: 210mm !important;
-        max-height: 210mm !important;
-        margin: 0 !important;
+      #detailsOutput.message-box {
+        background: transparent !important;
+        border: 0 !important;
         padding: 0 !important;
-        border: none !important;
+        margin: 0 !important;
+      }
+
+      .document {
+        width: 100% !important;
+        max-height: 200mm !important;
         box-shadow: none !important;
-        background: #fff !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
         overflow: hidden !important;
+        transform: none !important;
       }
 
-      .document {
-        padding: 5mm 6mm 4mm !important;
-        transform-origin: top left !important;
-      }
-
-      .top-actions,
-      .status-text,
-      .back-btn,
-      .print-btn,
-      .message-box:not(.document) {
-        display: none !important;
-      }
-
-      .header-image {
-        margin-bottom: 1mm !important;
-      }
-
-      .header-image img {
-        max-height: 25mm !important;
-        width: auto !important;
-        max-width: 120mm !important;
-        margin: 0 auto !important;
-      }
+      .header-image { margin: 0 0 2mm 0 !important; }
+      .header-image img { max-height: 25mm !important; object-fit: contain !important; }
+      .footer-image { display: none !important; }
 
       .doc-title {
-        font-size: 13px !important;
+        font-size: 13.5pt !important;
         line-height: 1.05 !important;
-        margin: 1mm 0 1.5mm !important;
-        letter-spacing: 0 !important;
+        margin: 1.5mm 0 2mm !important;
       }
 
       .description {
-        font-size: 8px !important;
-        line-height: 1.15 !important;
-        margin: 0 0 1.5mm !important;
+        font-size: 8.7pt !important;
+        line-height: 1.16 !important;
+        margin: 0 0 2mm !important;
         text-align: justify !important;
       }
 
       .info-line {
-        font-size: 8px !important;
+        font-size: 8.7pt !important;
         line-height: 1.25 !important;
-        margin: 0.8mm 0 !important;
+        margin: 1mm 0 !important;
       }
 
-      .inline-field,
-      .inline-field.short,
-      .inline-field.medium,
-      .inline-field.long {
-        min-width: 0 !important;
-        padding: 0 2px 1px !important;
+      .inline-field {
+        min-width: 28mm !important;
+        padding: 0 1mm .3mm !important;
+        border-bottom: .5pt solid #000 !important;
       }
-
-      .inline-field.long {
-        display: inline !important;
-        border-bottom: 1px solid #000 !important;
-      }
+      .inline-field.medium { min-width: 34mm !important; }
+      .inline-field.long { min-width: 210mm !important; }
+      .inline-field.short { min-width: 20mm !important; }
 
       .section-label {
-        font-size: 8.5px !important;
-        margin: 1.2mm 0 0.5mm !important;
+        font-size: 8.8pt !important;
+        margin: 1.5mm 0 .5mm !important;
       }
 
       .rating-scale {
-        font-size: 8px !important;
+        font-size: 8.4pt !important;
         line-height: 1.15 !important;
-        margin-bottom: 1mm !important;
+        margin: 0 0 2mm !important;
       }
 
       .table-wrap {
         overflow: visible !important;
         margin-top: 1mm !important;
+        width: 100% !important;
       }
 
       table {
         width: 100% !important;
         min-width: 0 !important;
         table-layout: fixed !important;
+        border-collapse: collapse !important;
+        page-break-inside: avoid !important;
       }
 
-      th,
-      td {
-        font-size: 7.2px !important;
+      th, td {
+        font-size: 7.3pt !important;
         line-height: 1.05 !important;
-        padding: 1.1mm 0.8mm !important;
-        border: 1px solid #000 !important;
+        padding: 1.15mm 1.2mm !important;
+        border: .6pt solid #000 !important;
+        page-break-inside: avoid !important;
       }
 
-      th.criteria-col,
-      td.criteria-col {
-        width: 35% !important;
-      }
-
-      .member-head {
-        font-size: 7px !important;
+      th.criteria-col, td.criteria-col {
+        width: 47% !important;
+        font-size: 7.1pt !important;
         line-height: 1.05 !important;
+        font-weight: bold !important;
       }
 
-      .stars-text {
-        font-size: 8px !important;
-        line-height: 1 !important;
-        margin-bottom: 0 !important;
-        letter-spacing: 0 !important;
-      }
+      .member-head { font-size: 7pt !important; line-height: 1.05 !important; }
+      .stars-text { font-size: 9.3pt !important; line-height: 1 !important; letter-spacing: .5px !important; margin: 0 !important; }
+      .score-text, .zero { font-size: 7pt !important; line-height: 1 !important; }
 
-      .score-text,
-      .zero {
-        font-size: 7px !important;
-        line-height: 1 !important;
-      }
-
-      .note-line,
-      .comment-line {
-        font-size: 7.5px !important;
+      .note-line, .comment-line {
+        font-size: 8pt !important;
         line-height: 1.1 !important;
-        margin-top: 1mm !important;
+        margin-top: 1.4mm !important;
       }
 
       .comment-box {
-        min-height: 8mm !important;
-        padding: 1mm !important;
-        font-size: 7.5px !important;
+        min-height: 9mm !important;
+        max-height: 14mm !important;
+        overflow: hidden !important;
+        padding: 1.5mm !important;
         margin-top: 1mm !important;
-      }
-
-      .footer-image {
-        display: none !important;
+        font-size: 8pt !important;
+        line-height: 1.1 !important;
       }
     }
-
   </style>
 </head>
 <body>
@@ -470,7 +214,7 @@
     <div class="top-actions">
       <button class="back-btn" onclick="window.location.href='viewer.html'">Back to Viewer</button>
       <div class="status-text" id="statusText"></div>
-      <button class="print-btn" onclick="prepareCleanPrint()">Print Clean Page</button>
+      <button class="print-btn" onclick="window.print()">Print</button>
     </div>
 
     <div id="detailsOutput" class="message-box">Loading details...</div>
@@ -591,9 +335,6 @@
             <strong>Student Reviewer:</strong>
             <span class="inline-field medium">${escapeHtml(entry.reviewer || "")}</span>
 
-            <strong>Time:</strong>
-            <span class="inline-field short">${escapeHtml(entry.time || "")}</span>
-
             <strong>Date:</strong>
             <span class="inline-field medium">${formatDate(entry.date)}</span>
 
@@ -677,25 +418,6 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#039;");
-    }
-
-
-    function prepareCleanPrint() {
-      const output = document.getElementById("detailsOutput");
-      if (!output || !output.querySelector(".document")) {
-        window.print();
-        return;
-      }
-
-      const oldTitle = document.title;
-      document.title = " ";
-
-      setTimeout(() => {
-        window.print();
-        setTimeout(() => {
-          document.title = oldTitle;
-        }, 500);
-      }, 100);
     }
 
     loadDetails();

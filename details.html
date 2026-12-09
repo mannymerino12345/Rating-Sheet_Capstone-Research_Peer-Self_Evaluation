@@ -220,21 +220,9 @@
     <div id="detailsOutput" class="message-box">Loading details...</div>
   </div>
 
+  <script src="scoring.js"></script>
   <script>
     const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwbDDQVoaIErsuddgyiNaR4UvcNgCIh7dnDcNLZbl9Qfg4DMmIVl-ihX_dQHlyVpR-1Hg/exec";
-
-    const criteria = [
-      "Participated actively in the development of the project plan",
-      "Assumed responsibility for planning tasks and met the agreed-upon deadlines for completing each task",
-      "Attended group meetings and/or participated actively in group email communication",
-      "Contributed an equal share of the work to the final project",
-      "Contributed quality written work or critical data to the project",
-      "Addressed challenges to the group project as they arose",
-      "Teamwork & Collaboration",
-      "Resourcefulness & Initiative",
-      "Communication",
-      "Time management"
-    ];
 
     async function loadDetails() {
       const output = document.getElementById("detailsOutput");
@@ -312,8 +300,9 @@
         `;
       }).join("");
 
-      const totalRow = members.map(member => {
-        return `<td><strong>${escapeHtml(member.total)}</strong></td>`;
+      const totals = members.map(savedMemberTotal);
+      const totalRow = totals.map(total => {
+        return `<td><strong>${formatScore(total, maxMemberPoints)}</strong></td>`;
       }).join("");
 
       return `
@@ -367,7 +356,7 @@
               </tbody>
               <tfoot>
                 <tr>
-                  <td class="criteria-col">Overall contribution (30 points Maximum)</td>
+                  <td class="criteria-col">Overall contribution per member</td>
                   ${totalRow}
                 </tr>
               </tfoot>
@@ -375,7 +364,7 @@
           </div>
 
           <div class="note-line">
-            “Please add more columns for more additional members.”
+            <strong>Group overall:</strong> ${formatGroupScore(totals)}
           </div>
 
           <div class="comment-line">

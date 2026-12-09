@@ -227,6 +227,7 @@
     </div>
   </div>
 
+  <script src="scoring.js"></script>
   <script>
     const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwbDDQVoaIErsuddgyiNaR4UvcNgCIh7dnDcNLZbl9Qfg4DMmIVl-ihX_dQHlyVpR-1Hg/exec";
     
@@ -296,6 +297,7 @@
                 <th>Ronalyn Pitogo</th>
                 <th>Josephine Bedon</th>
                 <th>Sherie Pearl De Paz</th>
+                <th>Group overall</th>
                 <th>Action</th>
               </tr>
             </thead>
@@ -307,7 +309,7 @@
 
                 const totalMap = {};
                 members.forEach(member => {
-                  totalMap[member.name] = member.total ?? 0;
+                  totalMap[member.name] = savedMemberTotal(member);
                 });
 
                 return `
@@ -321,6 +323,7 @@
                     <td>${escapeHtml(String(totalMap["Ronalyn Pitogo"] ?? 0))}</td>
                     <td>${escapeHtml(String(totalMap["Josephine Bedon"] ?? 0))}</td>
                     <td>${escapeHtml(String(totalMap["Sherie Pearl De Paz"] ?? 0))}</td>
+                    <td>${formatGroupScore(members.map(savedMemberTotal))}</td>
                     <td>
                       <button class="action-btn" onclick="goToDetails(${index})">
                         View Details

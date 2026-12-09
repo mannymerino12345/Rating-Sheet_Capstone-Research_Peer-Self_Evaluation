@@ -402,7 +402,7 @@
     </div>
 
     <div class="small">
-      Ratings start at 0. Total per member is auto-computed out of 30.
+      Each member can earn up to 3 points per criterion. Unrated items count as 0 in the running totals.
     </div>
 
     <div class="table-wrap">
@@ -413,9 +413,9 @@
       </table>
     </div>
 
-    <p class="footer-note">
-      <em>Please add more columns for more additional members.</em>
-    </p>
+    <div class="note" aria-live="polite" aria-atomic="true">
+      <strong>Group overall:</strong> <output id="groupScore"></output>
+    </div>
 
     <div class="section-spacer">
       <label for="comments">Additional Comments</label>
@@ -430,6 +430,7 @@
     </div>
   </div>
 
+  <script src="scoring.js"></script>
   <script>
     const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwbDDQVoaIErsuddgyiNaR4UvcNgCIh7dnDcNLZbl9Qfg4DMmIVl-ihX_dQHlyVpR-1Hg/exec";
 
@@ -440,19 +441,6 @@
       "Ronalyn Pitogo",
       "Josephine Bedon",
       "Sherie Pearl De Paz"
-    ];
-
-    const criteria = [
-      "Participated actively in the development of the project plan",
-      "Assumed responsibility for planning tasks and met the agreed-upon deadlines for completing each task",
-      "Attended group meetings and/or participated actively in group email communication",
-      "Contributed an equal share of the work to the final project",
-      "Contributed quality written work or critical data to the project",
-      "Addressed challenges to the group project as they arose",
-      "Teamwork & Collaboration",
-      "Resourcefulness & Initiative",
-      "Communication",
-      "Time management"
     ];
 
     const ratingsMatrix = [];
@@ -500,7 +488,7 @@
       starContainer.className = "stars";
       starContainer.dataset.value = "0";
 
-      for (let i = 1; i <= 3; i++) {
+      for (let i = 1; i <= maxStars; i++) {
         const star = document.createElement("span");
         star.className = "star";
         star.innerHTML = "★";
@@ -576,12 +564,12 @@
 
       const totalLabel = document.createElement("td");
       totalLabel.className = "criteria-col";
-      totalLabel.textContent = "Overall contribution (30 points Maximum)";
+      totalLabel.textContent = "Overall contribution per member";
       footRow.appendChild(totalLabel);
 
       for (let i = 0; i < members.length; i++) {
         const td = document.createElement("td");
-        td.innerHTML = `<span class="total-badge" id="total${i}">0 / 30</span>`;
+        td.innerHTML = `<span class="total-badge" id="total${i}"></span>`;
         footRow.appendChild(td);
       }
 
@@ -589,31 +577,16 @@
       updateTotals();
     }
 
-    function updateTotals() {
-      for (let memberIndex = 0; memberIndex < members.length; memberIndex++) {
-        let total = 0;
-
-        for (let rowIndex = 0; rowIndex < criteria.length; rowIndex++) {
-          total += ratingsMatrix[memberIndex][rowIndex];
-        }
-
-        const totalEl = document.getElementById(`total${memberIndex}`);
-        if (totalEl) {
-          totalEl.textContent = `${total} / 30`;
-        }
-      }
+    function getTotals() {
+      return ratingsMatrix.map(scores => scores.reduce((sum, score) => sum + score, 0));
     }
 
-    function getTotals() {
-      const totals = [];
-      for (let i = 0; i < members.length; i++) {
-        let total = 0;
-        for (let j = 0; j < criteria.length; j++) {
-          total += ratingsMatrix[i][j];
-        }
-        totals.push(total);
-      }
-      return totals;
+    function updateTotals() {
+      const totals = getTotals();
+      totals.forEach((total, index) => {
+        document.getElementById(`total${index}`).textContent = formatScore(total, maxMemberPoints);
+      });
+      document.getElementById("groupScore").textContent = formatGroupScore(totals);
     }
 
     function buildRatingsJson() {
